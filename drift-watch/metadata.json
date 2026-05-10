@@ -1,0 +1,6 @@
+{
+  "name": "Drift-Watch",
+  "description": "Production-grade ML Model Monitoring Dashboard with real-time drift detection and 3D stability visualization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

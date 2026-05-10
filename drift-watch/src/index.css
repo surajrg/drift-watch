@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-terminal-bg: #0a0a0f;
+  --color-terminal-green: #00ff9f;
+  --color-terminal-red: #ff2d55;
+  --color-terminal-blue: #00e5ff;
+  --color-terminal-yellow: #ffb800;
+}
+
+@layer base {
+  body {
+    @apply bg-terminal-bg text-white font-sans selection:bg-terminal-green/30;
+    cursor: crosshair;
+  }
+
+  /* Scanline effect */
+  body::before {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 9999;
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+  }
+
+  /* CRT Flicker */
+  @keyframes flicker {
+    0% { opacity: 0.98; }
+    5% { opacity: 0.95; }
+    10% { opacity: 0.99; }
+    15% { opacity: 0.96; }
+    20% { opacity: 1.0; }
+    25% { opacity: 0.97; }
+    80% { opacity: 0.99; }
+    100% { opacity: 1.0; }
+  }
+
+  .crt-screen {
+    animation: flicker 0.15s infinite;
+  }
+}
+
+.glow-green {
+  text-shadow: 0 0 10px rgba(0, 255, 159, 0.5);
+}
+
+.glow-red {
+  text-shadow: 0 0 10px rgba(255, 45, 85, 0.5);
+}
+
+.border-glow-green {
+  box-shadow: 0 0 15px rgba(0, 255, 159, 0.2), inset 0 0 15px rgba(0, 255, 159, 0.1);
+}
+
